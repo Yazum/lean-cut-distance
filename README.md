@@ -17,16 +17,29 @@ Import `Papers.CutDistanceRounding` and open `CutDistanceRounding`. The entry po
 
 | Manuscript | Lean declarations | Scope |
 | --- | --- | --- |
-| Theorem 1.1, upper bound | `given_coupling`, `Algorithm.weighted`, `zero_cost` | A supplied doubly stochastic coupling of two real symmetric arrays gives a single permutation acting on both indices. Includes zero cost. |
+| Theorem 1, upper bound | `given_coupling`, `Algorithm.weighted`, `zero_cost` | A supplied doubly stochastic coupling of two real symmetric arrays gives a single permutation acting on both indices. Includes zero cost. |
 | Section 1, graph interpretation | `graphs_given`, `step_costs_eq`, `simple_step_comparison`, `fr_blowups` | Ordinary simple graphs, equal-mass kernels, and the infimum over common integer copies. |
-| Theorem 1.2 | `electrical_pairing`, `Pairing.energy_iff`, `Network.dual_maxima` | A single pairing of unit demands within components works for every real potential. Includes all reorientations of that pairing. |
-| Theorem 1.3 | `optimal_constants`, `constants_upper`, `Pairing.reverse` | Least constants with both comparison directions, including the sharper upper bound in (4.3). |
-| Theorem 1.1, lower bound | `simple_supremum`, `simple_lub`, `above` | The supremum of ratios on simple graph pairs with positive fractional distance is at least √(2+√5). Every smaller threshold is exceeded. |
-| Theorem 1.1, deterministic guarantee | `Algorithm.guarantee`, `Algorithm.deterministic` | Rational data, supplied coupling, factor 81000. The Lean verification covers the mathematical guarantee. It does not cover running time or bit complexity. |
+| Theorem 2 | `electrical_pairing`, `Pairing.energy_iff`, `Network.dual_maxima` | A single pairing of unit demands within components works for every real potential. Includes all reorientations of that pairing. |
+| Theorem 3 | `optimal_constants`, `constants_upper`, `Pairing.reverse` | Least constants with both comparison directions, including the sharper upper bound in (4.3). |
+| Theorem 1, lower bound | `simple_supremum`, `simple_lub`, `above` | The supremum of ratios on simple graph pairs with positive fractional distance is at least √(2+√5). Every smaller threshold is exceeded. |
+| Theorem 1, deterministic guarantee | `Algorithm.guarantee`, `Algorithm.deterministic` | For a supplied rational coupling, `Algorithm.deterministic` verifies a separate exhaustive selector with the same factor 81000. The manuscript’s polynomial-time implementation, its runtime and its bit complexity remain outside this verification. |
 
 The arrays use row and column sums one for couplings. Overlay masses are divided by the order, and both costs divide the unnormalized rectangle maximum by its square. The network stores one orientation for each undirected branch. Parallel branches and zero conductances are allowed. Energy on balanced charges is obtained by solving the Laplacian equation and pairing any solution against the charge. The choice of solution does not affect that value.
 
 ## Proof map
+
+The tables follow the manuscript’s continuous numbering. Some comments in the Lean files retain the earlier section-based numbering.
+
+| Lemma | Declaration | Content |
+| --- | --- | --- |
+| 4 | `stable_capacity` | Removal of weak cuts |
+| 5 | `resistance_bound` | Effective resistance and the spanning-tree bound |
+| 6 | `VectorSystem.barrier` | Spectral barrier estimate |
+| 7 | `SameSupport.strong` | Pairing in components with a cut lower bound |
+| 8 | `matrix_factor` | Factorization over the compact matrix set |
+| 9 | `row_matching` | Matching two lists of rows |
+| 10 | `Network.binary_cuts` | Complement-symmetric rational binary law and the energy identity |
+| 11 | `SDP.cube_weights` | Rational weights and the quadratic bound, excluding computation time |
 
 * Sections 2–3 use `stable_capacity`, `resistance_bound`, `VectorSystem.barrier` and `SameSupport.strong`. The cut, spectral and pairing bounds keep the respective constants 10, 1/80, 4000 and 252. The network implementation also handles components with a singular Laplacian.
 * Section 4 uses `matrix_factor`, `row_matching`, `permuted_le` and `electrical_weighted`. The finite sign version can use positive weights with arbitrarily small slack and then pass to the limit. The general compact matrix statement is proved separately.
