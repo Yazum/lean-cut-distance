@@ -46,3 +46,9 @@ The tables follow the manuscript’s continuous numbering. Some comments in the 
 * Section 5 uses `Pairing.controlled`, `Network.binary_cuts`, `bip_exact`, `preserve_labels`, `Smooth.uniform` and `Binary.compare_moments`. The proof splits flows by cycle rounding, uses a determinant argument for complement-symmetric finite laws and compares the two marker averages by Gaussian replacement. It uses a larger auxiliary clique, and approximates real conductances from above on a connected enlarged support before passing to the limit over finitely many pairing profiles.
 * Section 6 uses `Triple.contract`, `Triple.energy`, `Triple.family` and `Triple.depth`. Local elimination of outer pairs implements the alternating path and cycle argument. All depths and unrestricted perfect matchings are covered.
 * Section 7 uses `groth_ten_thirds`, `SDP.certificate`, `SDP.cube_weights`, `Algorithm.pair` and `Algorithm.permutation`. A finite sign argument proves the sufficient bound 10/3 on the real Grothendieck constant. Direct separation and rational grids give the two-block quadratic certificate, the positive rational weights and the 16D² bound. The stronger Krivine estimate and the ellipsoid implementation are not formalized. The reference implementation `Algorithm.select` enumerates permutations and checks the intermediate signed row bound exhaustively. It is distinct from the manuscript's polynomial-time implementation.
+
+## Version and license
+
+The `v1.0.0` tag corresponds to the first version of this paper proposed for Hexagon. The verification covers the statements and proof steps identified above.
+
+The original Lean sources, build configuration and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE). The manuscript is outside the scope of this license. Lean, Mathlib and other dependencies obtained during the build retain their own licenses.
